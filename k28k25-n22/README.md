@@ -37,6 +37,23 @@ the rooted encoder for every clause family. The sources are in `../lean/sbsound/
 `RootedLemmas/`, `RootedBridge/`, `RootedM4/`, `RootedM5/`, and `Lemma12.lean`) and
 `../lean/lrat-catcher/LRATCatcher/RootedEncoder.lean`.
 
+## Independent check (issue #2)
+
+M. Kejriwal (mayankkejriwal) reported a separate check of this value in
+[issue #2](https://github.com/alejandrozarco/ramsey-cells/issues/2), using none of the code or
+files here. As reported there: a generic codegree encoding (Sinz counters, no census, no colour
+swap), calibrated on three known values; at $`n = 22`$, UNSAT with SAT Modulo Symmetries
+(CaDiCaL 3.1.0 backend) in 4,241 s on one core, and again in 519 s with the added constraint that
+every color-1 degree is at most 12; at $`n = 21`$, a good coloring. The $`n = 22`$ run has **no proof
+certificate**: it rests on the SMS minimality propagator and CaDiCaL, so it is an independent data
+point, not a second checked proof.
+
+Checked here (2026-12-07): the $`K_{21}`$ coloring given in the issue as graph6 has 124 color-1
+and 86 color-2 edges, at most 7 common color-1 neighbours and at most 4 common color-2 neighbours
+for every pair, and color-1 degrees 11 (four vertices) and 12 (seventeen), as stated. It is not
+isomorphic to the coloring in `witness/`, which is 12-regular. The $`n = 22`$ computation was not
+re-run here.
+
 ## Context: the open cases of Lortz and Mengersen (2003)
 
 Lortz and Mengersen tabulated $`r(K_{2,m}, K_{2,n})`$ for $`2 \le m, n \le 10`$ (Table I of R. Lortz, I. Mengersen,
